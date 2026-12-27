@@ -1,0 +1,32 @@
+// This is the main test runner for the pediatric-icu-drug-calculator.
+// It calls individual test runners and collects their results.
+
+#include <stdio.h>
+#include "test/test_input_handling.c"
+#include "test/test_drug_calculation.c"
+#include "test/test_interaction_validation.c"
+
+int main() {
+    int result = 0;
+    printf("Running tests:\n");
+
+    // Run input handling tests
+    result += test_input_handling();
+    if (result) {
+        printf("Input handling tests failed.\n");
+    }
+
+    // Run drug calculation tests
+    result += test_drug_calculation();
+    if (result) {
+        printf("Drug calculation tests failed.\n");
+    }
+
+    // Run interaction validation tests
+    result += test_interaction_validation();
+    if (result) {
+        printf("Interaction validation tests failed.\n");
+    }
+
+    return !result;
+}
